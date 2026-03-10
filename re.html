@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林 的個人履歷</title>
+    <style>
+        /* CSS 樣式設定 */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 2.5em;
+        }
+
+        .info {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .item {
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            .item-title {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="resume">
+        <header>
+            <h1>林</h1>
+            <div class="info">
+                學號：ABC | 電話：0900-000-000 | Email: lin@example.com
+            </div>
+        </header>
+
+        <section>
+            <h2>關於我</h2>
+            <p>
+                你好！我是林。我是一位熱衷於學習與挑戰的學生。目前專注於學習前端開發與 UI/UX 設計，喜歡透過程式碼解決問題並創造良好的使用者體驗。
+            </p>
+        </section>
+
+        <section>
+            <h2>教育背景</h2>
+            <div class="item">
+                <div class="item-title">
+                    <span>某某科技大學 - 資訊管理系</span>
+                    <span>2022 - 至今</span>
+                </div>
+                <div>主修：軟體工程、資料庫管理</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>專業技能</h2>
+            <div class="skills">
+                <span class="skill-tag">HTML5 / CSS3</span>
+                <span class="skill-tag">JavaScript (ES6+)</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Git 版本控制</span>
+                <span class="skill-tag">UI 設計 (Figma)</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>專案經驗</h2>
+            <div class="item">
+                <div class="item-title">
+                    <span>個人靜態履歷網站</span>
+                    <span>2024</span>
+                </div>
+                <p>使用 HTML/CSS/JS 獨立開發，實作響應式佈局，讓雇主能在任何裝置上輕鬆閱讀。</p>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 林. 學號 ABC. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript 互動效果
+        document.addEventListener('DOMContentLoaded', () => {
+            const resume = document.getElementById('resume');
+            
+            // 進入頁面時平滑顯示
+            setTimeout(() => {
+                resume.classList.add('show');
+            }, 100);
+
+            // 簡單的小彩蛋：點擊標題會變換顏色
+            const title = document.querySelector('h1');
+            title.addEventListener('click', () => {
+                const colors = ['#3498db', '#e74c3c', '#2ecc71', '#f1c40f'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                title.style.color = randomColor;
+            });
+        });
+    </script>
+</body>
+</html>
